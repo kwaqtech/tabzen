@@ -1,0 +1,123 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/outfit";
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--tz-font-display);
+  --font-body: var(--tz-font-body);
+  --color-canvas: var(--tz-canvas);
+  --color-paper: var(--tz-paper);
+  --color-ink: var(--tz-ink);
+  --color-muted: var(--tz-muted);
+  --color-rule: var(--tz-rule);
+  --color-accent: var(--tz-accent);
+  --color-accent-hover: var(--tz-accent-hover);
+  --color-accent-ink: var(--tz-accent-ink);
+  --color-accent-soft: var(--tz-accent-soft);
+  --color-success: var(--tz-success);
+  --color-danger: var(--tz-danger);
+  --color-danger-soft: var(--tz-danger-soft);
+}
+
+:root {
+  color-scheme: light;
+  --tz-font-display: "Outfit", sans-serif;
+  --tz-font-body: "Manrope", sans-serif;
+  --tz-canvas: #f4f5f1;
+  --tz-paper: #fffefa;
+  --tz-ink: #202a23;
+  --tz-muted: #727d74;
+  --tz-rule: #dfe4dd;
+  --tz-accent: #496a55;
+  --tz-accent-hover: #385542;
+  --tz-accent-ink: #ffffff;
+  --tz-accent-soft: #e9f0e9;
+  --tz-success: #36754e;
+  --tz-danger: #a84338;
+  --tz-danger-soft: #f7ebe8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --tz-canvas: #171c18;
+    --tz-paper: #202821;
+    --tz-ink: #edf1ec;
+    --tz-muted: #a0aaa1;
+    --tz-rule: #39443b;
+    --tz-accent: #a6c4ac;
+    --tz-accent-hover: #c1d7c5;
+    --tz-accent-ink: #18211a;
+    --tz-accent-soft: #2b3a2f;
+    --tz-success: #83b58f;
+    --tz-danger: #ee9489;
+    --tz-danger-soft: #422e2b;
+  }
+}
+
+html,
+body,
+#root {
+  width: 380px;
+  height: 520px;
+  margin: 0;
+}
+
+body {
+  background: var(--tz-canvas);
+  color: var(--tz-ink);
+  font-family: var(--tz-font-body);
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tz-accent);
+  outline-offset: 2px;
+}
+
+@keyframes tabzen-enter {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tz-enter {
+  animation: tabzen-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+button {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease, transform 160ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.tz-scroll-area {
+  scrollbar-color: var(--tz-rule) transparent;
+  scrollbar-width: thin;
+}
+
+.tz-scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tz-scroll-area::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--tz-rule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "TabZen - Smart Tab & Session Auto-Cleaner",
+  "version": "0.1.0",
+  "description": "Organize tabs and save browser workspaces.",
+  "icons": {
+    "16": "icons/tabzen-16.png",
+    "32": "icons/tabzen-32.png",
+    "48": "icons/tabzen-48.png",
+    "128": "icons/tabzen-128.png"
+  },
+  "permissions": ["tabs", "tabGroups", "alarms", "storage", "bookmarks"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "TabZen",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/tabzen-16.png",
+      "32": "icons/tabzen-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["formTracker.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
